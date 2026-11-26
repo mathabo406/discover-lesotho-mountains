@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Discover Lesotho Gallery</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<nav class="site-nav">
+		<button id="themeToggle" class="btn btn-dark theme-toggle" type="button" aria-label="Toggle dark mode">🌚</button>
+		<a href="index.html">Home</a>
+		<a href="about.html">About</a>
+		<a href="gallery.html">Gallery</a>
+		<a href="destination.html">Destinations</a>
+		<a href="contact.html">Contact</a>
+
+	</nav>
+	<div class="gallery-heading">
+			<button class="btn btn-primary" onclick="showGalleryMessage()">Explore the Gallery</button>
+
+		<div class="title-row">
+			<img src="flag.webp" alt="Lesotho Flag" class="flag">
+			<div class="heading-text">
+			<h1>Discover Lesotho Gallery</h1>
+			<p>Explore the natural beauty and attractions of Lesotho.</p>
+		</div>
+	</div>
+	</div>
+
+<h2 style="text-align:center"> Gallery</h2>
+
+<div class="slideshow-gallery">
+  <div class="mySlides">
+    <div class="numbertext">1 / 6</div>
+    <img src="mountain.jpg" alt="Mountain landscape in Lesotho">
+  </div>
+
+  <div class="mySlides">
+    <div class="numbertext">2 / 6</div>
+    <img src="katse.jpg" alt="Katse Dam in Lesotho">
+  </div>
+
+  <div class="mySlides">
+    <div class="numbertext">3 / 6</div>
+    <img src="mountain 2.jpg" alt="Lesotho mountain scenery">
+  </div>
+    
+  <div class="mySlides">
+    <div class="numbertext">4 / 6</div>
+    <img src="maletsunyane.jpg" alt="Maletsunyane Falls">
+  </div>
+
+  <div class="mySlides">
+    <div class="numbertext">5 / 6</div>
+    <img src="katsev.webp" alt="Katse Dam and surrounding mountains">
+  </div>
+    
+  <div class="mySlides">
+    <div class="numbertext">6 / 6</div>
+    <img src="tsehlanyane.jpeg" alt="Tsehlanyane National Park">
+  </div>
+    
+  <a class="prev" onclick="plusSlides(-1)">❮</a>
+  <a class="next" onclick="plusSlides(1)">❯</a>
+
+  <div class="caption-container">
+    <p id="caption"></p>
+  </div>
+
+  <div class="thumbnail-grid">
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="mountain.jpg" onclick="currentSlide(1)" alt="Mountain landscape in Lesotho">
+    </div>
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="katse.jpg" onclick="currentSlide(2)" alt="Katse Dam in Lesotho">
+    </div>
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="mountain 2.jpg" onclick="currentSlide(3)" alt="Lesotho mountain scenery">
+    </div>
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="maletsunyane.jpg" onclick="currentSlide(4)" alt="Maletsunyane Falls">
+    </div>
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="katsev.webp" onclick="currentSlide(5)" alt="Katse Dam and surrounding mountains">
+    </div>    
+    <div class="thumbnail-column">
+      <img class="demo cursor" src="tsehlanyane.jpeg" onclick="currentSlide(6)" alt="Tsehlanyane National Park">
+    </div>
+  </div>
+</div>
+
+<script>
+	function showGalleryMessage(){
+		alert("Enjoy the beautiful scenery of Lesotho!");
+	}
+	const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        themeToggle.innerHTML = "☀️";
+        themeToggle.classList.replace("btn-dark", "btn-light");
+    } else {
+        themeToggle.innerHTML = "🌙";
+        themeToggle.classList.replace("btn-light", "btn-dark");
+    }
+
+});
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("demo");
+  let captionText = document.getElementById("caption");
+  if (n > slides.length) { slideIndex = 1; }
+  if (n < 1) { slideIndex = slides.length; }
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+  captionText.textContent = dots[slideIndex-1].alt;
+}
+
+</script>
+<footer>&copy;2026 Discover Lesotho. All rights reserved. Mathabo Ramangoane</footer>
+
+</body>
+</html>
